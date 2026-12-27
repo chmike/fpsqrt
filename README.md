@@ -6,7 +6,7 @@ Fixed point square root function
 
 Computing the square root of an integer or a fixed point integer into a 
 fixed point integer. A fixed point is a 32 bit value with the decimal point
-between the bits 15 and 16, where bit 0 is the less significant bit of the value.
+between the bits 15 and 16, where bit 0 is the least significant bit of the value.
 
 The functions `sqrt_i32` and `sqrt_i64` compute a simple integer square root.
 
@@ -51,6 +51,13 @@ run it, use the command `gcc *.c -lm -o fpsqrt && ./fpsqrt`. 
 *Ref*: [usenet post](https://groups.google.com/forum/?hl=fr%05aacf5997b615c37&fromgroups#!topic/comp.lang.c/IpwKbw0MAxw/discussion)
 
 Last update : May 21, 2021
+
+## Contributions
+
+- [chmike](https://github.com/chmike) (Christophe Meessen): original algorithm and code.
+- [developerxyzw](https://github.com/developerxyzw): fixed a typo in the README ([#2](https://github.com/chmike/fpsqrt/pull/2)).
+- [apodtele](https://github.com/apodtele): found the overflow in `sqrt_fx16_16_to_fx16_16` and provided a simpler fix ([#4](https://github.com/chmike/fpsqrt/pull/4)).
+- [offlineartisan](https://github.com/offlineartisan): optimized `sqrt_i32`, `sqrt_i64` and `sqrt_i32_to_fx16_16`, and extended the tests ([#5](https://github.com/chmike/fpsqrt/pull/5)).
 
 ## Note Sep 16, 2023
 
