@@ -84,7 +84,7 @@ int main (int argc, char *argv[]) {
 
     printf( "Testing fx16_16 to fx16_16 sqrt  " );
     fflush(stdout);
-    for( i = 0; i < n; ++i )
+    for( i = 0; i < INT32_MAX; ++i ) // cover the overflow range (>= 0x40000200)
     {
         int32_t q32 = sqrt_fx16_16_to_fx16_16(i);
         int32_t q32_alt = sqrt_fx16_16_to_fx16_16_alt(i);

@@ -107,14 +107,18 @@ fx16_16_t sqrt_i32_to_fx16_16(int32_t v) {
 }
 
 // sqrt_fx16_16_to_fx16_16 computes the squrare root of a fixed point with 16 bit
-// fractional part and returns a rounded fixed point with 16 bit fractional part.
-// The argument can be unsigned 32-bit value.
+// fractional part and returns a fixed point with 16 bit fractional part. It 
+// requires that v is positive. The computation use only 32 bit registers and 
+// simple operations. The result is truncated, not rounded.
+//
+// All values are shifted one bit to the right to avoid an overflow. The bit 0
+// of v is preserved in q. This solution was contributed by apodtele (PR #4).
 fx16_16_t sqrt_fx16_16_to_fx16_16(fx16_16_t v) {
     uint32_t t, q, b, r;
     r = (uint32_t)v >> 1;
-    q = ( v & 1 ) << 15;
+    q = ((uint32_t)v & 1) << 15;
     b = 0x20000000;
-    do
+    while( b > 0x20 )
     {
         t = q + b;
         if( r >= t )
@@ -122,10 +126,8 @@ fx16_16_t sqrt_fx16_16_to_fx16_16(fx16_16_t v) {
             r -= t;
             q = t + b; // equivalent to q += 2*b
         }
-        b >>= 1;
         r <<= 1;
+        b >>= 1;
     }
-    while( b > 0x10 );
-    return ( q + 0x40 ) >> 7;
+    return (fx16_16_t)(q >> 7);
 }
-
