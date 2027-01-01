@@ -156,6 +156,10 @@ fx16_16_t sqrt_i32_to_fx16_16(int32_t v) {
 //
 // All values are shifted one bit to the right to avoid an overflow. The bit 0
 // of v is preserved in q. This solution was contributed by apodtele (PR #4).
+#if defined(__x86_64__) && defined(__GNUC__) && __GNUC__ == 16 && !defined(__clang__)
+// Keep GCC -O3 from turning the digit selection into an unpredictable branch.
+__attribute__((optimize("no-split-paths")))
+#endif
 fx16_16_t sqrt_fx16_16_to_fx16_16(fx16_16_t v) {
     uint32_t t, q, b, r;
     r = (uint32_t)v >> 1;
